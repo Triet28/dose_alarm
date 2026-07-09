@@ -1,0 +1,32 @@
+# Build output
+build/
+target/
+out/
+*.class
+
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# Maven
+.mvn/timing.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+
+# Log & temp
+*.log
+*.tmp
+
+# Secrets / env
+.env
+*.properties.local
