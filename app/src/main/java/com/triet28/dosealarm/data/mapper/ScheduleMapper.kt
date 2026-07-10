@@ -8,17 +8,16 @@ import java.time.LocalDate
 import java.time.LocalTime
 
 private fun recurrenceFrom(type: String, data: String?) : Recurrence = when (type) {
-    "Daily" -> Recurrence.Daily
-    "Every N Days" -> Recurrence.EveryNDays(data!!.toInt())
-    "Days of Week" -> Recurrence.DaysOfWeek(
+    "DAILY" -> Recurrence.Daily
+    "EVERY_N_DAYS" -> Recurrence.EveryNDays(data!!.toInt())
+    "DAYS_OF_WEEK" -> Recurrence.DaysOfWeek(
         data!!
             .split(",")
             .map { DayOfWeek.valueOf(it) }
             .toSet()
     )
-
-    "Even Days" -> Recurrence.EvenDaysOfMonth
-    "Odd Days" -> Recurrence.OddDaysOfMonth
+    "EVEN_DAYS" -> Recurrence.EvenDaysOfMonth
+    "ODD_DAYS" -> Recurrence.OddDaysOfMonth
     else -> error("Unknown recurrence type: $type")
 }
 fun ScheduleEntity.toDomain(): Schedule = Schedule(
@@ -33,11 +32,11 @@ fun ScheduleEntity.toDomain(): Schedule = Schedule(
 
 /////////////////////////////
 private fun Recurrence.toTypeAndData(): Pair<String, String?> = when(this)  {
-    is Recurrence.Daily           -> "Daily" to null
-    is Recurrence.EveryNDays      -> "Every N Days" to interval.toString()
-    is Recurrence.DaysOfWeek      -> "Days of Week" to days.joinToString(",") { it.name }
-    is Recurrence.EvenDaysOfMonth -> "Even Days" to null
-    is Recurrence.OddDaysOfMonth  -> "Odd Days" to null
+    is Recurrence.Daily           -> "DAILY" to null
+    is Recurrence.EveryNDays      -> "EVERY_N_DAYS" to interval.toString()
+    is Recurrence.DaysOfWeek      -> "DAYS_OF_WEEK" to days.joinToString(",") { it.name }
+    is Recurrence.EvenDaysOfMonth -> "EVEN_DAYS" to null
+    is Recurrence.OddDaysOfMonth  -> "ODD_DAYS" to null
 }
 
 fun Schedule.toEntity(): ScheduleEntity {

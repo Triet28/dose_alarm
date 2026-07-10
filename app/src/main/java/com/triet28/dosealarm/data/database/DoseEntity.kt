@@ -4,7 +4,6 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
 import androidx.room.Index
-import androidx.room.TypeConverter
 import com.triet28.dosealarm.domain.model.DoseStatus
 
 @Entity(
@@ -20,14 +19,8 @@ import com.triet28.dosealarm.domain.model.DoseStatus
 
 data class DoseEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val scheduleAt: Long,
-    val plannedAt: Long,
+    val scheduleId: Long,
+    val plannedAt: String,
     val status: DoseStatus,
-    val resolvedAt: Long
+    val resolvedAt: String?
 )
-
-class Converters {
-    @TypeConverter
-    fun fromStatus(s: DoseStatus): String = s.name
-    @TypeConverter fun toStatus(s: String): DoseStatus = DoseStatus.valueOf(s)
-}

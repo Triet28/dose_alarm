@@ -11,7 +11,7 @@ fun MedicationEntity.toDomain(): Medication = Medication(
     amount = amount,
     stockCount = stockCount,
     stockThreshold = stockThreshold,
-    form = form?.let { MedicalForm.valueOf(it) }
+    form = form
 )
 
 fun Medication.toEntity() : MedicationEntity = MedicationEntity(
@@ -20,5 +20,5 @@ fun Medication.toEntity() : MedicationEntity = MedicationEntity(
     amount = amount,
     stockCount = stockCount,
     stockThreshold = stockThreshold,
-    form = form?.name
+    form = form
 )
