@@ -1,7 +1,6 @@
 package com.triet28.dosealarm.data.mapper
 
-import com.triet28.dosealarm.data.database.MedicationEntity
-import com.triet28.dosealarm.domain.model.MedicalForm
+import com.triet28.dosealarm.data.database.entity.MedicationEntity
 import com.triet28.dosealarm.domain.model.Medication
 
 

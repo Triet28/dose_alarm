@@ -1,4 +1,4 @@
-package com.triet28.dosealarm.data.database
+package com.triet28.dosealarm.data.database.entity
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
