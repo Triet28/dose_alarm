@@ -1,6 +1,6 @@
 package com.triet28.dosealarm.data.mapper
 
-import com.triet28.dosealarm.data.database.DoseEntity
+import com.triet28.dosealarm.data.database.entity.DoseEntity
 import com.triet28.dosealarm.domain.model.Dose
 import java.time.LocalDateTime
 

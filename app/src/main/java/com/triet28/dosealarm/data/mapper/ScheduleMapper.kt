@@ -1,6 +1,6 @@
 package com.triet28.dosealarm.data.mapper
 
-import com.triet28.dosealarm.data.database.ScheduleEntity
+import com.triet28.dosealarm.data.database.entity.ScheduleEntity
 import com.triet28.dosealarm.domain.model.Recurrence
 import com.triet28.dosealarm.domain.model.Schedule
 import java.time.DayOfWeek
