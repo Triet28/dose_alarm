@@ -2,6 +2,7 @@ package com.triet28.dosealarm.data.database.entity
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(
@@ -11,7 +12,8 @@ import androidx.room.PrimaryKey
         parentColumns = ["id"],
         childColumns = ["medicationId"],
         onDelete = ForeignKey.CASCADE
-    )]
+    )],
+    indices = [Index("medicationId")]
 )
 
 data class ScheduleEntity(

@@ -20,7 +20,7 @@ interface DoseDAO {
 
     @Query(
         "SELECT * FROM doses " +
-            "WHERE plannedAt>= :startTime AND plannedAt <= :endTime " +
+            "WHERE plannedAt>= :startTime AND plannedAt < :endTime " +
             "ORDER BY plannedAt"
     )
     fun observeDose(startTime: String, endTime:String): Flow<List<DoseEntity>>
